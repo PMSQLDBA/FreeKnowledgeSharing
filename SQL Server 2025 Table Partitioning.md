@@ -1,9 +1,13 @@
 # Technical SOP — SQL Server 2025 Table Partitioning
 
 **Platform:** Microsoft SQL Server 2025 (17.x)
+
 **Sample Database:** WideWorldImporters
+
 **Audience:** SQL Server DBAs, Database Engineers, Developers, Data Engineers, Technical Architects
+
 **Level:** Fundamentals → Intermediate → Advanced → Production Operations
+
 **Reference policy:** Microsoft Learn and official Microsoft SQL Server sample resources only
 
 ---
