@@ -3,8 +3,11 @@
 ## Clustered, Nonclustered, Covering, Filtered, Columnstore and Advanced Index Types
 
 **Database Platform:** Microsoft SQL Server 2025 (17.x)
+
 **Sample Databases:** WideWorldImporters / WideWorldImportersDW
+
 **Audience:** SQL Server DBAs, Database Engineers, Developers, Technical Architects, Production Support Engineers
+
 **Level:** Fundamentals → Intermediate → Advanced → Production Operations
 
 ---
