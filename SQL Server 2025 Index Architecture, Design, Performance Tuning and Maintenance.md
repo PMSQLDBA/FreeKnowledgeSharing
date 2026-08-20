@@ -1,4 +1,4 @@
-# Technical SOP — SQL Server 2025 Index Architecture, Design, Performance Tuning and Maintenance
+# SQL Server 2025 Index Architecture, Design, Performance Tuning and Maintenance
 
 ## Clustered, Nonclustered, Covering, Filtered, Columnstore and Advanced Index Types
 
