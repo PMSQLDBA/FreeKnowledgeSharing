@@ -1,5 +1,85 @@
 # Technical SOP – SQL Server Monthly Partitioning for FinanceDB.TransactionHistory
 
+Here’s the basic outline needed to set up SQL Server table partitioning:
+
+1. **Choose the partition key**
+
+   * Example: `TransactionDate`
+   * Best when queries and retention are date-based.
+
+2. **Choose partition frequency**
+
+   * Example: Monthly
+   * Decide how much data each partition should hold.
+
+3. **Create the Partition Function**
+
+   * Defines the boundary values.
+   * Example: first day of each month.
+   * Choose `RANGE RIGHT` or `RANGE LEFT`.
+
+4. **Create the Partition Scheme**
+
+   * Maps partitions to filegroups.
+   * For a simple setup, all partitions can use `PRIMARY`.
+
+5. **Create or rebuild the table on the partition scheme**
+
+   * Place the table on:
+
+   ```sql
+   ON PS_TransactionDate(TransactionDate)
+   ```
+
+6. **Align indexes with the partition scheme**
+
+   * Clustered and supporting indexes should normally use the same partition key/scheme.
+   * Unique indexes usually need the partition column included in the key.
+
+7. **Load or migrate data**
+
+   * Insert new data directly, or migrate data from the existing non-partitioned table.
+
+8. **Validate partition distribution**
+
+   * Check partition boundaries, row counts, and date ranges.
+   * Use `$PARTITION` and `sys.partitions`.
+
+9. **Test partition elimination**
+
+   * Run queries using the partition key:
+
+   ```sql
+   WHERE TransactionDate >= '2026-06-01'
+     AND TransactionDate <  '2026-09-01'
+   ```
+
+10. **Set up ongoing maintenance**
+
+* Create future partitions with `SPLIT`.
+* Retire old partitions using `SWITCH`.
+* Remove old boundaries with `MERGE`.
+* Schedule through SQL Server Agent if needed.
+
+In short, the minimum building blocks are:
+
+```text
+Partition Key
+     ↓
+Partition Function
+     ↓
+Partition Scheme
+     ↓
+Partitioned Table
+     ↓
+Aligned Indexes
+     ↓
+Validation
+     ↓
+SPLIT / SWITCH / MERGE Maintenance
+```
+
+
 ### Advantages
 
 * Faster management of very large tables by splitting data month-wise.
