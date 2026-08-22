@@ -1,5 +1,31 @@
 # Technical SOP – SQL Server Monthly Partitioning for FinanceDB.TransactionHistory
 
+### Advantages
+
+* Faster management of very large tables by splitting data month-wise.
+* Better performance for date-filtered queries through partition elimination.
+* Easier 3-year retention using `SWITCH`, `TRUNCATE`, and `MERGE` instead of large `DELETE` operations.
+* Lower transaction log impact during old-data cleanup.
+* Easier archiving of historical monthly data.
+* Partition-level index maintenance is possible.
+* Better scalability as the table grows toward hundreds of millions or billions of rows.
+* Future partitions can be created automatically through SQL Agent.
+
+### Disadvantages
+
+* More complex design and administration than a normal table.
+* Partitioning does not automatically make every query faster.
+* Queries without `TransactionDate` may still scan many partitions.
+* `SWITCH` requires source and staging tables/indexes to be compatible.
+* Monthly partition maintenance must be monitored carefully.
+* Incorrect `SPLIT`, `MERGE`, or retention logic can affect large amounts of data.
+* More testing and operational procedures are required.
+
+**Bottom line:** 
+
+For your workload, the main benefit is **easier management, retention, and archiving of very large transaction data**. Query performance improvement is an additional benefit when queries filter properly on `TransactionDate`.
+
+
 ## 1. Purpose
 
 This SOP defines the design, implementation, validation, and ongoing maintenance of monthly table partitioning for:
